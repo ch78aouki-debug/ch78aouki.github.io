@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF Fashion | جرّبها قبل ما تشراها</title>
+  <link rel="icon" type="image/jpeg" href="rf-logo.jpg" />
+  <meta name="description" content="متجر RF Fashion — أزياء عصرية مع غرفة بروفة ذكية وتوصيل لـ 69 ولاية جزائرية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group" id="brandHomeBtn" role="button" tabindex="0" aria-label="العودة للرئيسية">
+        <div class="brand-logo" id="brandMonogram" aria-hidden="true">
+          <img src="rf-logo.jpg" alt="RF Fashion" />
+        </div>
+        <div class="brand-text">
+          <h1 id="brandTitle">RF Fashion</h1>
+          <span class="brand-tagline" id="brandTagline">جرّبها قبل ما تشراها</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="ابحث عن منتج أو صنف..."
+          aria-label="ابحث في الكتالوج"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-tryon-nav" id="openTryOnNavBtn" type="button">
+          <span>✨</span>
+          <span class="hide-sm">غرفة البروفة</span>
+        </button>
+
+        <button class="btn btn-ghost icon-badge-btn" id="openWishlistBtn" type="button" title="المفضلة" aria-label="المفضلة">
+          <span>❤️</span>
+          <span class="badge-count hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button class="btn btn-mode" id="toggleModeBtn" type="button" title="التبديل بين وضع الإدارة ومعاينة الزبون">
+          <span id="modeIcon">🛠️</span>
+          <span id="modeLabel" class="hide-sm">وضع الإدارة</span>
+        </button>
+
+        <button class="btn btn-primary" id="openAddProductHeaderBtn" type="button">
+          <span>＋</span>
+          <span>إضافة منتج</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Top Tabs Navigation -->
+    <nav class="main-tabs" aria-label="أقسام التطبيق">
+      <button class="tab-btn active" data-view="catalog" type="button">
+        <span>🛍️</span>
+        <span>الكتالوج</span>
+      </button>
+      <button class="tab-btn" data-view="tryon" type="button">
+        <span>🪞</span>
+        <span>غرفة البروفة الذكية</span>
+      </button>
+      <button class="tab-btn admin-only" data-view="orders" type="button">
+        <span>📦</span>
+        <span>الطلبات</span>
+        <span class="tab-badge hidden" id="ordersBadge">0</span>
+      </button>
+      <button class="tab-btn admin-only" data-view="categories" type="button">
+        <span>🗂️</span>
+        <span>إدارة الأصناف</span>
+      </button>
+      <button class="tab-btn admin-only" data-view="settings" type="button">
+        <span>⚙️</span>
+        <span>الإعدادات والإعلانات</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: CATALOG -->
+    <section id="view-catalog" class="app-view active">
+      <!-- Sleek Hero -->
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-pill">✨ تجربة جديدة في السوق الجزائري</div>
+          <h2>أناقتك تبدأ من <span class="brand-accent-text" id="heroBrandName">RF Fashion</span></h2>
+          <p>
+            اختر الموديل، بدّل الألوان مباشرة، وجرّب اللبسة عليك في غرفة البروفة الذكية قبل ما تشري —
+            مع توصيل سريع لكل الـ <strong>69 ولاية و1,541 بلدية</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" id="heroAddProductBtn" type="button">
+              <span>＋</span>
+              <span>أضف منتج جديد</span>
+            </button>
+            <button class="btn btn-accent btn-lg" id="heroTryOnBtn" type="button">
+              <span>🪞</span>
+              <span>جرّب البروفة الآن</span>
+            </button>
+          </div>
+          <div class="social-links-row hidden" id="socialLinksHero"></div>
+        </div>
+        <div class="hero-brand-side">
+          <div class="hero-logo-frame">
+            <img id="heroLogoImg" src="rf-logo.jpg" alt="RF Fashion Logo" />
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong id="statCategories">0</strong>
+              <span>أصناف جاهزة</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="statProducts">0</strong>
+              <span>منتجات مضافة</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="statCurrency">د.ج</strong>
+              <span>العملة المعتمدة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <div class="toolbar-row">
+        <div class="breadcrumb" id="breadcrumb">
+          <span>الرئيسية</span>
+          <span class="sep">‹</span>
+          <span>الكتالوج</span>
+          <span class="sep">‹</span>
+          <strong id="breadcrumbCurrent">الكل</strong>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="sort-wrap">
+            <span>الترتيب:</span>
+            <select id="sortSelect" aria-label="ترتيب المنتجات">
+              <option value="newest">الأحدث إضافة</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+              <option value="name">الاسم (أ - ي)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Categories Pill Strip -->
+      <div class="categories-strip-wrap">
+        <div class="categories-strip" id="categoriesStrip" role="tablist" aria-label="الأصناف"></div>
+        <button class="btn btn-soft admin-only add-cat-chip" id="quickAddCategoryBtn" type="button">
+          ＋ صنف جديد
+        </button>
+      </div>
+
+      <!-- Wishlist Filter Banner -->
+      <div class="info-banner hidden" id="wishlistFilterBanner">
+        <span>❤️ تعرض حالياً قائمة المفضلة فقط.</span>
+        <button class="btn btn-ghost btn-sm" id="clearWishlistFilterBtn" type="button">عرض كامل الكتالوج</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- VIEW 2: VIRTUAL TRY-ON STUDIO -->
+    <section id="view-tryon" class="app-view">
+      <div class="section-header">
+        <div>
+          <h2>🪞 غرفة البروفة — جرّبها قبل ما تشراها</h2>
+          <p class="muted">
+            اختر القطعة ولونها، وتُزال الخلفية تلقائياً وتندمج بنعومة بدون طبقات مكررة.
+          </p>
+        </div>
+        <span class="status-pill" id="tryOnEngineStatus">الوضع المباشر المحلي نشط</span>
+      </div>
+
+      <div class="tryon-layout">
+        <!-- Controls Panel -->
+        <aside class="tryon-controls card">
+          <div class="control-block">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <h3>وضع البروفة (مباشر أو صورة)</h3>
+            </div>
+            <div class="mode-switch-group" role="tablist" aria-label="اختر وضع الكاميرا أو الصورة">
+              <button class="mode-seg-btn active" id="tryOnModeLiveBtn" type="button">
+                🎥 فيديو مباشر
+              </button>
+              <button class="mode-seg-btn" id="tryOnModePhotoBtn" type="button">
+                🖼️ صورة ثابتة
+              </button>
+            </div>
+
+            <!-- Live Video Controls -->
+            <div id="liveModeControls" class="mt-8">
+              <div class="btn-row">
+                <button class="btn btn-accent btn-block" id="toggleLiveCamBtn" type="button">
+                  ▶ تشغيل الكاميرا المباشرة
+                </button>
+                <button class="btn btn-soft hidden" id="switchCameraBtn" type="button" title="تبديل الكاميرا الأمامية/الخلفية">
+                  🔄
+                </button>
+              </div>
+              <div class="live-options-grid mt-8">
+                <label class="switch-label">
+                  <input type="checkbox" id="mirrorFlipToggle" checked />
+                  <span>عكس كمرآة حقيقية</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="showGuideToggle" checked />
+                  <span>إظهار إطار الوقوف</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="autoTrackToggle" checked />
+                  <span>تتبع الكتفين والجسم تلقائياً (AR)</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="bodyWarpToggle" checked />
+                  <span>تشكيل انسيابي على الجسم (بدون طبقات)</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="autoLightMatchToggle" checked />
+                  <span>موازنة إضاءة القطعة مع الغرفة</span>
+                </label>
+              </div>
+              <div class="live-tracking-status hidden" id="trackingStatus"></div>
+              <p class="hint mt-8">
+                لتظهر اللبسة <strong>ملبوسة بواقعية 100%</strong> بثنيات القماش الطبيعية، اضغط زر <strong>«✨ بروفة AI واقعية»</strong> فوق الصورة.
+              </p>
+            </div>
+
+            <!-- Static Photo Controls -->
+            <div id="photoModeControls" class="hidden mt-8">
+              <div class="btn-row">
+                <label class="btn btn-primary btn-block file-btn">
+                  <span>📷 رفع صورة الزبون</span>
+                  <input type="file" id="clientPhotoInput" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-soft" id="openCameraBtn" type="button" title="التقاط بالكاميرا">
+                  📸
+                </button>
+              </div>
+              <video id="cameraPreview" class="camera-preview hidden" autoplay playsinline></video>
+              <div class="btn-row hidden" id="cameraActions">
+                <button class="btn btn-accent btn-block" id="capturePhotoBtn" type="button">التقاط الصورة</button>
+                <button class="btn btn-ghost" id="closeCameraBtn" type="button">إلغاء</button>
+              </div>
+            </div>
+            <video id="liveCameraVideo" class="hidden" autoplay playsinline muted></video>
+          </div>
+
+          <div class="control-block">
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <h3>اختر المنتج واللون</h3>
+            </div>
+            <select id="tryOnProductSelect" class="input-field" aria-label="اختر منتج من الكتالوج">
+              <option value="">-- اختر من الكتالوج --</option>
+            </select>
+
+            <!-- Live Color Switcher inside Try-On -->
+            <div id="tryOnColorBox" class="hidden mt-8">
+              <div class="slider-head"><span>اختر لون القطعة:</span><strong id="tryOnColorName">الأصلي</strong></div>
+              <div class="color-swatch-row" id="tryOnColorSwatches"></div>
+            </div>
+
+            <label class="btn btn-soft btn-block file-btn mt-8">
+              <span>👕 أو ارفع صورة قطعة مباشرة</span>
+              <input type="file" id="garmentPhotoInput" accept="image/*" hidden />
+            </label>
+
+            <div class="toggle-row mt-8">
+              <label class="switch-label">
+                <input type="checkbox" id="removeBgToggle" checked />
+                <span>إزالة خلفية الصورة تلقائياً (ذكية)</span>
+              </label>
+            </div>
+            <div class="slider-row" id="bgToleranceRow">
+              <div class="slider-head">
+                <span>قوة إزالة الخلفية</span>
+                <strong id="bgToleranceVal">42</strong>
+              </div>
+              <input type="range" id="bgTolerance" min="10" max="110" value="42" />
+            </div>
+            <div class="slider-row" id="neckBlendRow">
+              <div class="slider-head">
+                <span>تنعيم حافة الرقبة والياقة</span>
+                <strong id="neckBlendVal">12%</strong>
+              </div>
+              <input type="range" id="neckBlend" min="0" max="30" value="12" />
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <h3>المقاس والمطابقة (قدّ قدّ)</h3>
+            </div>
+            <p class="hint">اسحب القطعة مباشرة فوق الصورة، وعدّل الأبعاد لتناسب جسمك تماماً.</p>
+            <div class="slider-row">
+              <div class="slider-head"><span>الحجم العام</span><strong id="garmentScaleVal">100%</strong></div>
+              <input type="range" id="garmentScale" min="25" max="220" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>العرض (توسيع/تضييق)</span><strong id="garmentWidthVal">100%</strong></div>
+              <input type="range" id="garmentWidth" min="50" max="160" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>الطول</span><strong id="garmentHeightVal">100%</strong></div>
+              <input type="range" id="garmentHeight" min="50" max="160" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>الدوران</span><strong id="garmentRotateVal">0°</strong></div>
+              <input type="range" id="garmentRotate" min="-45" max="45" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>الدمج والشفافية</span><strong id="garmentOpacityVal">98%</strong></div>
+              <input type="range" id="garmentOpacity" min="20" max="100" value="98" />
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="step-title">
+              <span class="step-num">4</span>
+              <h3>تحسين المظهر والإضاءة</h3>
+            </div>
+            <button class="btn btn-accent btn-block mb-10" id="autoEnhanceBtn" type="button">
+              ✨ تحسين تلقائي (أحسن صورة)
+            </button>
+            <div class="slider-row">
+              <div class="slider-head"><span>الإضاءة</span><strong id="enhBrightnessVal">100%</strong></div>
+              <input type="range" id="enhBrightness" min="60" max="150" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>التباين والوضوح</span><strong id="enhContrastVal">100%</strong></div>
+              <input type="range" id="enhContrast" min="70" max="150" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>الدفء والألوان</span><strong id="enhSaturationVal">100%</strong></div>
+              <input type="range" id="enhSaturation" min="50" max="160" value="100" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>نعومة الصورة</span><strong id="enhGlowVal">0</strong></div>
+              <input type="range" id="enhGlow" min="0" max="10" value="0" />
+            </div>
+          </div>
+        </aside>
+
+        <!-- Stage Canvas Panel -->
+        <div class="tryon-stage card" id="tryOnStageCard">
+          <div class="stage-toolbar">
+            <span class="live-badge hidden" id="liveIndicator">● مباشر</span>
+            <button class="btn btn-ai-gen btn-sm" id="generateAiTryOnBtn" type="button">
+              ✨ بروفة AI واقعية
+            </button>
+            <button class="btn btn-buy btn-sm" id="tryOnBuyNowBtn" type="button">
+              🛒 اشتري هذه القطعة الآن
+            </button>
+            <button class="btn btn-soft btn-sm" id="fullscreenMirrorBtn" type="button">
+              ⛶ شاشة كاملة
+            </button>
+            <button class="btn btn-ghost btn-sm" id="compareBeforeBtn" type="button">
+              👁️ قبل التحسين
+            </button>
+            <button class="btn btn-ghost btn-sm" id="resetTryOnBtn" type="button">
+              ↺ إعادة ضبط
+            </button>
+            <button class="btn btn-primary btn-sm" id="downloadTryOnBtn" type="button">
+              📸 التقاط وحفظ
+            </button>
+          </div>
+
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="tryOnCanvas" width="720" height="900"></canvas>
+            <div class="canvas-empty-hint" id="canvasEmptyHint">
+              <div class="empty-emoji">🎥</div>
+              <h3>مرآة البروفة الحية — RF Fashion</h3>
+              <p>اضغط «تشغيل الكاميرا المباشرة» باش تقيس الملابس فيديو لايف، أو بدّل لوضع «صورة ثابتة» لرفع صورة.</p>
+            </div>
+          </div>
+
+          <!-- Quick Live Garment Strip -->
+          <div class="live-garment-strip-wrap">
+            <div class="live-strip-label">تبديل سريع للقطع فوق الفيديو:</div>
+            <div class="live-garment-strip" id="liveGarmentStrip"></div>
+          </div>
+
+          <div class="ai-note-box">
+            <strong>كيف تحصل على أفضل نتيجة واقعية:</strong>
+            في <strong>البث المباشر</strong>، التطبيق يعزل الخلفية من الحواف بالمسح الذكي (مع الحفاظ على تفاصيل وألوان القميص الداخلية)، ويدمج القطعة في طبقة واحدة ناعمة بدون ظلال مكررة.
+            أما باش تبان اللبسة <strong>ملبوسة حقيقية بثنيات القماش على الجسم</strong>، اضغط زر <strong>«✨ بروفة AI واقعية»</strong> (يدعم <code>IDM-VTON</code> المجاني عبر <code>server.py</code>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ORDERS MANAGEMENT -->
+    <section id="view-orders" class="app-view">
+      <div class="section-header">
+        <div>
+          <h2>📦 إدارة الطلبات (69 ولاية)</h2>
+          <p class="muted">كل طلبات الزبائن المباشرة مع الولاية، البلدية، مصدر الإعلان (فيسبوك / إنستغرام / تيك توك)، وحالة التوصيل.</p>
+        </div>
+        <button class="btn btn-accent btn-sm" id="exportOrdersCsvBtn" type="button">
+          ⬇ تصدير الطلبات (CSV / Excel)
+        </button>
+      </div>
+
+      <div class="orders-stats-row" id="ordersStatsRow"></div>
+
+      <div class="orders-filter-bar" id="ordersFilterBar">
+        <button class="cat-pill active" data-order-status="all" type="button">الكل</button>
+        <button class="cat-pill" data-order-status="pending" type="button">⏳ قيد الانتظار</button>
+        <button class="cat-pill" data-order-status="confirmed" type="button">✅ مؤكد</button>
+        <button class="cat-pill" data-order-status="shipping" type="button">🚚 قيد التوصيل</button>
+        <button class="cat-pill" data-order-status="delivered" type="button">🎉 تم التسليم</button>
+        <button class="cat-pill" data-order-status="cancelled" type="button">✕ ملغى</button>
+      </div>
+
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+
+    <!-- VIEW 4: CATEGORIES MANAGER -->
+    <section id="view-categories" class="app-view">
+      <div class="section-header">
+        <div>
+          <h2>🗂️ إدارة الأصناف (Categories)</h2>
+          <p class="muted">أضف، عدّل، أو احذف أصناف الكتالوج كما يناسب متجرك.</p>
+        </div>
+      </div>
+
+      <div class="card form-inline-card">
+        <h3>إضافة صنف جديد</h3>
+        <form id="addCategoryForm" class="category-form-row">
+          <input type="text" id="newCatIcon" class="input-field icon-input" value="👗" maxlength="4" aria-label="أيقونة الصنف" />
+          <input type="text" id="newCatName" class="input-field" placeholder="مثال: قفاطين عصرية، تريكوات، أحذية..." required />
+          <button type="submit" class="btn btn-primary">＋ إضافة الصنف</button>
+        </form>
+      </div>
+
+      <div class="categories-manager-grid" id="categoriesManagerGrid"></div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS, BRAND LOGO & ADS TRACKING -->
+    <section id="view-settings" class="app-view">
+      <div class="section-header">
+        <div>
+          <h2>⚙️ الإعدادات، اللوغو وتتبع الإعلانات</h2>
+          <p class="muted">خصّص هوية RF Fashion، ارفع صورة اللوغو، واربط بيكسل فيسبوك وإنستغرام وتيك توك.</p>
+        </div>
+      </div>
+
+      <form id="settingsForm" class="settings-grid">
+        <div class="card settings-card">
+          <h3>🎨 هوية المتجر واللوغو</h3>
+          <div class="logo-upload-row">
+            <div class="logo-preview-circle" id="settingLogoPreview">RF</div>
+            <div class="logo-upload-actions">
+              <label class="btn btn-soft btn-sm file-btn">
+                <span>📤 رفع صورة اللوغو</span>
+                <input type="file" id="settingLogoInput" accept="image/*" hidden />
+              </label>
+              <button class="btn btn-ghost btn-sm hidden" id="removeLogoBtn" type="button">✕ إزالة الصورة</button>
+              <span class="hint" style="margin:0;">PNG أو JPG — ستظهر في الهيدر فور الحفظ</span>
+            </div>
+          </div>
+
+          <div class="form-group mt-16">
+            <label for="settingBrandName">اسم المتجر</label>
+            <input type="text" id="settingBrandName" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="settingBrandTagline">الشعار (Tagline)</label>
+            <input type="text" id="settingBrandTagline" class="input-field" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="settingMonogram">حروف اللوغو الاحتياطية</label>
+              <input type="text" id="settingMonogram" class="input-field" maxlength="3" />
+            </div>
+            <div class="form-group">
+              <label for="settingCurrency">العملة</label>
+              <select id="settingCurrency" class="input-field">
+                <option value="د.ج">دينار جزائري (د.ج)</option>
+                <option value="EUR">يورو (EUR)</option>
+                <option value="USD">دولار (USD)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="settingWhatsapp">رقم واتساب لاستقبال الطلبات (مثال: 213550000000)</label>
+            <input type="text" id="settingWhatsapp" class="input-field" placeholder="213..." dir="ltr" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="settingDeliveryHome">سعر التوصيل للمنزل (د.ج)</label>
+              <input type="number" id="settingDeliveryHome" class="input-field" min="0" value="600" />
+            </div>
+            <div class="form-group">
+              <label for="settingDeliveryDesk">سعر التوصيل للمكتب Stop Desk</label>
+              <input type="number" id="settingDeliveryDesk" class="input-field" min="0" value="400" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="settingEmptySlots">عدد الخانات الفارغة عند فراغ الصنف</label>
+            <input type="number" id="settingEmptySlots" class="input-field" min="2" max="12" value="6" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">💾 حفظ كل الإعدادات</button>
+        </div>
+
+        <div class="card settings-card">
+          <h3>📣 إعلانات فيسبوك، إنستغرام وتيك توك</h3>
+          <p class="hint">
+            أضف معرّف البيكسل لتتبع كل زيارة، مشاهدة منتج، وبدء وطلب شراء تلقائياً عند إطلاق إعلان ممول.
+          </p>
+          <div class="form-group">
+            <label for="settingMetaPixel">Meta Pixel ID (فيسبوك + إنستغرام)</label>
+            <input type="text" id="settingMetaPixel" class="input-field" placeholder="مثال: 123456789012345" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="settingTikTokPixel">TikTok Pixel ID (تيك توك)</label>
+            <input type="text" id="settingTikTokPixel" class="input-field" placeholder="مثال: C1234ABCDE56789" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="settingFacebookUrl">رابط صفحة فيسبوك</label>
+            <input type="url" id="settingFacebookUrl" class="input-field" placeholder="https://facebook.com/..." dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="settingInstagramUrl">رابط حساب إنستغرام</label>
+            <input type="url" id="settingInstagramUrl" class="input-field" placeholder="https://instagram.com/..." dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="settingTikTokUrl">رابط حساب تيك توك</label>
+            <input type="url" id="settingTikTokUrl" class="input-field" placeholder="https://tiktok.com/@..." dir="ltr" />
+          </div>
+
+          <div class="settings-divider"></div>
+          <h3>🤖 خادم الذكاء الاصطناعي (البروفة الواقعية)</h3>
+          <div class="form-group">
+            <label for="settingAiEndpoint">رابط خادم AI (مثال المجاني: http://localhost:8000/api/try-on)</label>
+            <input type="url" id="settingAiEndpoint" class="input-field" placeholder="http://localhost:8000/api/try-on" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="settingAiApiKey">مفتاح API (اتركه فارغاً لاستخدام IDM-VTON المجاني)</label>
+            <input type="password" id="settingAiApiKey" class="input-field" placeholder="اختياري — اتركه فارغاً للمجاني" dir="ltr" />
+          </div>
+          <button type="submit" class="btn btn-accent btn-block">💾 حفظ الإعدادات والربط</button>
+        </div>
+
+        <div class="card settings-card">
+          <h3>💾 النسخ الاحتياطي والبيانات</h3>
+          <p class="muted mb-16">
+            كل منتجاتك وأصنافك وصورك وطلباتك محفوظة محلياً داخل متصفحك (IndexedDB). تقدر تصدّر نسخة احتياطية وتسترجعها في أي جهاز.
+          </p>
+          <div class="stack-btns">
+            <button class="btn btn-accent btn-block" id="exportBackupBtn" type="button">
+              ⬇ تحميل نسخة احتياطية (JSON)
+            </button>
+            <label class="btn btn-soft btn-block file-btn">
+              <span>⬆ استيراد نسخة احتياطية</span>
+              <input type="file" id="importBackupInput" accept="application/json" hidden />
+            </label>
+            <button class="btn btn-danger btn-block mt-16" id="resetAllDataBtn" type="button">
+              🗑️ مسح كل المنتجات وإرجاع الأصناف الفارغة
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer Social Row -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <strong id="footerBrand">RF Fashion</strong>
+      <span class="muted">توصيل لـ 69 ولاية • الدفع عند الاستلام</span>
+      <div class="social-links-row hidden" id="socialLinksFooter"></div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Add / Edit Product -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="productModalTitle">إضافة منتج جديد</h3>
+        <button class="close-btn" data-close="productModal" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <input type="hidden" id="prodId" />
+
+        <div class="image-upload-box" id="prodImageDrop">
+          <img id="prodImagePreview" class="hidden" alt="معاينة صورة المنتج" />
+          <div id="prodImagePlaceholder" class="upload-placeholder">
+            <span class="upload-icon">📸</span>
+            <strong>اضغط لاختيار صورة الموديل الأساسية</strong>
+            <span>يمكنك رفع صورة واحدة فقط وإضافة عدة ألوان يتغيّر لونها تلقائياً!</span>
+          </div>
+          <input type="file" id="prodImageInput" accept="image/*" hidden />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodName">اسم المنتج *</label>
+            <input type="text" id="prodName" class="input-field" placeholder="مثال: تريكو قطني عصري" required />
+          </div>
+          <div class="form-group">
+            <label for="prodCategory">الصنف *</label>
+            <select id="prodCategory" class="input-field" required></select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="prodPrice">السعر *</label>
+            <input type="number" id="prodPrice" class="input-field" min="0" step="any" placeholder="0" required />
+          </div>
+          <div class="form-group">
+            <label for="prodOldPrice">السعر قبل التخفيض</label>
+            <input type="number" id="prodOldPrice" class="input-field" min="0" step="any" placeholder="اختياري" />
+          </div>
+          <div class="form-group">
+            <label for="prodStock">التوفر</label>
+            <select id="prodStock" class="input-field">
+              <option value="available">متوفر</option>
+              <option value="limited">كمية محدودة</option>
+              <option value="out">نفدت الكمية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodSizes">المقاسات (مفصولة بفاصلة)</label>
+          <input type="text" id="prodSizes" class="input-field" placeholder="S, M, L, XL, XXL" />
+        </div>
+
+        <!-- Interactive Color Variants Builder -->
+        <div class="form-group color-builder-box">
+          <label>🎨 ألوان الموديل (حتى بصورة واحدة، يتغيّر اللون تلقائياً!)</label>
+          <div class="color-presets-grid" id="colorPresetsGrid"></div>
+          <div class="color-custom-row">
+            <input type="color" id="customColorHex" value="#c1121f" title="اختر لوناً مخصصاً" />
+            <input type="text" id="customColorName" class="input-field" placeholder="اسم اللون (مثال: أحمر عنابي)" />
+            <button type="button" class="btn btn-soft btn-sm" id="addCustomColorBtn">＋ إضافة اللون</button>
+          </div>
+          <div class="color-builder-list" id="prodColorsList"></div>
+          <input type="file" id="variantImageInput" accept="image/*" hidden />
+        </div>
+
+        <div class="form-group">
+          <label for="prodDesc">وصف مختصر</label>
+          <textarea id="prodDesc" class="input-field" rows="3" placeholder="نوع القماش، التفاصيل، التوصيل..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="productModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">💾 حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Product Detail View -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="detailCategoryLabel">تفاصيل المنتج</h3>
+        <button class="close-btn" data-close="detailModal" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body detail-grid" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Direct Buy / Checkout (69 Algerian Wilayas + All 1,541 Communes) -->
+  <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">🛒 الشراء المباشر — الدفع عند الاستلام</h3>
+        <button class="close-btn" data-close="orderModal" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="orderForm" class="modal-body">
+        <input type="hidden" id="orderProductId" />
+
+        <div class="order-product-summary" id="orderProductSummary"></div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="orderSize">المقاس</label>
+            <select id="orderSize" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label for="orderColor">اللون</label>
+            <select id="orderColor" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label for="orderQty">الكمية</label>
+            <input type="number" id="orderQty" class="input-field" min="1" max="50" value="1" required />
+          </div>
+        </div>
+        <div class="color-swatch-row hidden mb-10" id="orderColorSwatches"></div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="orderCustomerName">الاسم واللقب *</label>
+            <input type="text" id="orderCustomerName" class="input-field" placeholder="مثال: أحمد بن علي" required />
+          </div>
+          <div class="form-group">
+            <label for="orderPhone">رقم الهاتف *</label>
+            <input type="tel" id="orderPhone" class="input-field" placeholder="05 / 06 / 07 ..." dir="ltr" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="orderWilaya">الولاية (كل الـ 69 ولاية) *</label>
+            <select id="orderWilaya" class="input-field" required></select>
+          </div>
+          <div class="form-group">
+            <label for="orderCommune">البلدية *</label>
+            <select id="orderCommune" class="input-field" required disabled>
+              <option value="">-- اختر الولاية أولاً --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="orderDeliveryType">طريقة التوصيل</label>
+            <select id="orderDeliveryType" class="input-field">
+              <option value="home">🏠 توصيل للمنزل</option>
+              <option value="desk">🏢 استلام من المكتب (Stop Desk)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderAddress">معلومات إضافية (اختياري)</label>
+            <div class="location-input-row">
+              <input type="text" id="orderAddress" class="input-field" placeholder="معلم قريب أو رقم هاتف ثانٍ" />
+              <button class="btn btn-soft btn-sm" id="detectLocationBtn" type="button" title="تحديد موقعي الجغرافي GPS">
+                📍
+              </button>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="orderGeoUrl" />
+        <div id="orderGeoStatus" class="geo-status hidden mb-10"></div>
+
+        <div class="form-group">
+          <label for="orderNotes">ملاحظة للبائع (اختياري)</label>
+          <input type="text" id="orderNotes" class="input-field" placeholder="مثال: الاتصال قبل التوصيل بنصف ساعة" />
+        </div>
+
+        <div class="order-total-box" id="orderTotalBox">
+          <div>
+            <span>سعر المنتج: <strong id="orderSubtotalText">0 د.ج</strong></span>
+            <span>التوصيل: <strong id="orderDeliveryText">0 د.ج</strong></span>
+          </div>
+          <div class="order-grand-total">
+            المجموع: <strong id="orderGrandTotalText">0 د.ج</strong>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="orderModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-lg">✅ تأكيد الطلب الآن</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Order Success Receipt -->
+  <div class="modal-backdrop hidden" id="orderSuccessModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎉 تم تسجيل طلبك بنجاح!</h3>
+        <button class="close-btn" data-close="orderSuccessModal" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="orderSuccessBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="communes-dz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
